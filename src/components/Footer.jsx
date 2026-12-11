@@ -1,10 +1,10 @@
-import { weddingConfig as config } from "../config/wedding.config";
+import { useConfig } from "../i18n/LanguageContext";
 import Reveal from "./Reveal";
 import Crest from "./ornaments/Crest";
 import { Divider } from "./ornaments/Ornaments";
 
 export default function Footer() {
-  const { footer, couple, date } = config;
+  const { footer, couple, date } = useConfig();
   return (
     <footer className="paper-noise relative overflow-hidden bg-wine-deep px-6 pb-16 pt-24 text-center text-ivory">
       <Reveal className="relative mx-auto flex max-w-md flex-col items-center">

@@ -1,4 +1,4 @@
-import { weddingConfig as config } from "../config/wedding.config";
+import { useConfig } from "../i18n/LanguageContext";
 import Reveal from "./Reveal";
 import Icon from "./ornaments/Icons";
 import { Divider } from "./ornaments/Ornaments";
@@ -25,7 +25,7 @@ function Look({ icon, title, text, side }) {
 }
 
 export default function DressCode() {
-  const { title, looks } = config.dressCode;
+  const { title, looks } = useConfig().dressCode;
 
   return (
     <section

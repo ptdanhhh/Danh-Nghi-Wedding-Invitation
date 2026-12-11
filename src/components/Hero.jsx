@@ -1,10 +1,12 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { weddingConfig as config } from "../config/wedding.config";
+import { useConfig, useT } from "../i18n/LanguageContext";
 import Crest from "./ornaments/Crest";
 import { CornerFlourishes, Divider } from "./ornaments/Ornaments";
 
 /** Full-screen burgundy opener. Animates once the envelope has closed (`ready`). */
 export default function Hero({ ready }) {
+  const config = useConfig();
+  const t = useT();
   const { couple, date, hero } = config;
   const reduce = useReducedMotion();
 
@@ -46,7 +48,7 @@ export default function Hero({ ready }) {
         <h1 className="mt-4 flex flex-col items-center font-script leading-[1] text-ivory">
           <motion.span
             {...item(2)}
-            className="text-[4.2rem] text-[#FAEBD7] sm:text-8xl md:text-9xl"
+            className="text-[4.2rem] text-ivory-deep sm:text-8xl md:text-9xl"
           >
             {couple.partnerOne}
           </motion.span>
@@ -58,7 +60,7 @@ export default function Hero({ ready }) {
           </motion.span>
           <motion.span
             {...item(3.2)}
-            className="text-[4.2rem] text-[#FAEBD7] sm:text-8xl md:text-9xl"
+            className="text-[4.2rem] text-ivory-deep sm:text-8xl md:text-9xl"
           >
             {couple.partnerTwo}
           </motion.span>
@@ -84,7 +86,7 @@ export default function Hero({ ready }) {
       {/* Scroll cue */}
       <motion.a
         href="#countdown"
-        aria-label="Scroll to the countdown"
+        aria-label={t("scrollToCountdown")}
         className="absolute bottom-10 left-1/2 flex h-12 w-6 -translate-x-1/2 justify-center"
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : {}}
@@ -101,7 +103,7 @@ export default function Hero({ ready }) {
 }
 
 // import { motion, useReducedMotion } from "framer-motion";
-// import { weddingConfig as config } from "../config/wedding.config";
+// import { useConfig, useT } from "../i18n/LanguageContext";
 // import Crest from "./ornaments/Crest";
 // import { Divider, Frame } from "./ornaments/Ornaments";
 

@@ -4,15 +4,26 @@
  * ============================================================
  *  Names, dates, venue, copy, colours, fonts, music and RSVP
  *  settings all live here. No animation code needs touching.
+ *
+ *  LANGUAGES: any text can be a plain string (shown in both
+ *  languages) or a pair: { vi: "Tiếng Việt", en: "English" }.
+ *  Guests switch with the VI / EN button above the music button.
  * ============================================================
  */
 
 export const weddingConfig = {
+  /* ---------- Language ----------
+   * default: 'vi' | 'en' | 'auto' (auto = follow the guest's browser).
+   * A guest's own choice is remembered on their device. */
+  language: {
+    default: "vi",
+  },
+
   /* ---------- The couple ---------- */
   couple: {
     partnerOne: "Trí Danh",
     partnerTwo: "Gia Nghi",
-    initials: ["D", "N"], // shown on the wax seal and the crest
+    initials: ["D", "N"], // shown on the wax seal and the crest, but this currently unable to use
   },
 
   /* ---------- Date ----------
@@ -22,41 +33,58 @@ export const weddingConfig = {
   date: {
     iso: "2026-12-20T17:30:00+07:00",
     endIso: "2026-12-20T22:00:00+07:00",
-    displayLong: "Sunday, December 20, 2026",
+    displayLong: {
+      en: "Sunday, December 20, 2026",
+      vi: "Chủ Nhật, Ngày 20 Tháng 12 Năm 2026",
+    },
     displayYear: "",
     displayShort: "20.12.2026",
-    city: "Ho Chi Minh City, Vietnam",
+    city: { en: "Ho Chi Minh City, Vietnam", vi: "TP. Hồ Chí Minh, Việt Nam" },
   },
 
   /* ---------- Envelope intro ---------- */
   intro: {
-    tapLabel: "Tap to open",
-    hostLine: "Together with our families",
-    tagline:
-      "request the pleasure of your company at the celebration of our marriage",
+    tapLabel: { en: "Tap to open", vi: "Chạm để mở" },
+    hostLine: {
+      en: "Together with our families",
+      vi: "Cùng với gia đình hai bên",
+    },
+    tagline: {
+      en: "request the pleasure of your company at the celebration of our marriage",
+      vi: "Trân trọng kính mời quý khách đến chung vui trong ngày thành hôn của chúng tôi",
+    },
   },
 
   /* ---------- Hero ---------- */
   hero: {
-    hostLine: "Together with our families",
-    inviteLine: "invite you to celebrate our marriage",
+    hostLine: {
+      en: "Together with our families",
+      vi: "Cùng với gia đình hai bên",
+    },
+    inviteLine: {
+      en: "Invite you to celebrate our marriage",
+      vi: "Trân trọng kính mời cô/chú/anh/chị đến chung vui ngày cưới của chúng con",
+    },
   },
 
   /* ---------- Countdown ---------- */
   countdown: {
-    script: "Until we",
-    title: "Say I do",
-    afterMessage: "We are married. Thank you for celebrating with us.",
+    script: { en: "Until we", vi: "Chờ ngày" },
+    title: { en: "Say I do", vi: "Về chung nhà" },
+    afterMessage: {
+      en: "We are married. Thank you for celebrating with us.",
+      vi: "Chúng mình đã về chung một nhà. Cảm ơn bạn đã cùng chung vui.",
+    },
   },
 
   /* ---------- Our story ---------- */
   story: {
-    script: "Our",
-    title: "Story",
+    script: { en: "Our", vi: "Câu Chuyện" },
+    title: { en: "Love Story", vi: "Tình yêu" },
     paragraphs: [
-      "We met on a rainy October evening in a secondhand bookshop, both reaching for the last copy of the same novel. Ronald let Estelle have it, on the condition that she tell him how it ended over coffee.",
-      "That coffee became dinner, dinner became weekends away, and six years later, on the same street corner, he asked the question with a ring tucked inside that very book.",
-      "We cannot wait to begin the next chapter surrounded by the people who have written the story with us.",
+      { en: "Param", vi: "Param" },
+      { en: "Param.", vi: "Param." },
+      { en: "Hehe.", vi: "Hehe." },
     ],
     signature: "Danh & Nghi",
   },
@@ -65,42 +93,93 @@ export const weddingConfig = {
    * icon: 'rings' | 'glasses' | 'dinner' | 'dance' | 'sparkle'| 'arch'| 'ringset' | 'plate' | 'bouquet' | 'dress'|
   | 'suit' | 'church' */
   events: {
-    script: "Wedding",
-    title: "Timeline",
+    script: { en: "Wedding", vi: "Lịch trình" },
+    title: { en: "Timeline", vi: "Ngày cưới" },
     items: [
       {
         icon: "arch",
-        time: "7:30 AM",
-        title: "Rước Dâu",
-        location: "Nhà cô dâu",
-        note: "023 lô A chung cư Lạc Long Quân, P. Hòa Bình",
+        time: { en: "7:30 AM", vi: "7:30 sáng" },
+        title: { en: "Bride's Procession", vi: "Rước Dâu" },
+        location: { en: "Bride's home", vi: "Nhà cô dâu" },
+        note: {
+          en: "023 lot A Lac Long Quan Apartment, Ward Hoa Binh, HCMC",
+          vi: "023 lô A chung cư Lạc Long Quân, P.5, Q.11",
+        },
       },
       {
         icon: "church",
-        time: "9:30 AM",
-        title: "Thánh lễ Hôn phối",
-        location: "Nhà thờ Giáo xứ Phú Bình",
-        note: "423 Lạc Long Quân",
+        time: { en: "9:30 AM", vi: "9:30 sáng" },
+        title: { en: "Wedding Mass", vi: "Nghi Thức Phép Chuẩn Hôn Phối" },
+        location: {
+          en: "Phu Binh Parish Church",
+          vi: "Nhà thờ Giáo xứ Phú Bình",
+        },
+        note: {
+          en: "423 Lac Long Quan, Ward Hoa Binh, HCMC",
+          vi: "423 Lạc Long Quân, P.5, Q.11",
+        },
       },
       {
-        icon: "dinner",
-        time: "6:30 PM",
-        title: "Reception & dinner",
-        location: "The Grand Ballroom",
-        note: "Seating plan at the ballroom doors",
+        icon: "arch",
+        time: { en: "10:30 AM", vi: "10:30 sáng" },
+        title: { en: "Go to Groom's home", vi: "Về nhà trai" },
+        location: {
+          en: "Danh's Home",
+          vi: "Nhà chú rể",
+        },
+        note: {
+          en: "261/21 Ngo Quyen, Ward Dien Hong, HCMC",
+          vi: "261/21 Ngô Quyền, P.6, Q.10",
+        },
       },
       {
-        icon: "dance",
-        time: "8:30 PM",
-        title: "First dance",
-        location: "The Grand Ballroom",
-        note: "Followed by dancing until late",
+        icon: "plate",
+        time: { en: "11:00 PM", vi: "11:00 sáng" },
+        title: { en: "Lunch", vi: "Ăn Trưa" },
+        location: {
+          en: "Danh's Home",
+          vi: "Nhà chú rể",
+        },
+        note: "",
       },
       {
-        icon: "sparkle",
-        time: "11:00 PM",
-        title: "Sparkler send-off",
-        location: "Front courtyard",
+        icon: "arch",
+        time: { en: "5:30 PM-6:30 PM", vi: "5:30 chiều-6:30 chiều" },
+        title: { en: "Welcome & Photobooth", vi: "Đón Khách & Photobooth" },
+        location: {
+          en: "White Palace Hoang Van Thu",
+          vi: "White Palace Hoàng Văn Thụ",
+        },
+        note: {
+          en: "Diwa 2 Hall (All the way to the left)",
+          vi: "Sảnh Diwa2 (Trong cùng bên trái)",
+        },
+      },
+      {
+        icon: "ringset",
+        time: { en: "7:00 PM", vi: "7:00 tối" },
+        title: { en: "Wedding Ceremony", vi: "Nghi Lễ" },
+        location: "",
+        note: "",
+      },
+      {
+        icon: "plate",
+        time: { en: "7:30 PM", vi: "7:30 tối" },
+        title: {
+          en: "Dinner",
+          vi: "Tiệc Tối",
+        },
+        location: "",
+        note: "",
+      },
+      {
+        icon: "bouquet",
+        time: { en: "8:00 PM", vi: "8:00 tối" },
+        title: {
+          en: "Gameshow",
+          vi: "Chương Trình Tiệc",
+        },
+        location: "",
         note: "",
       },
     ],
@@ -108,25 +187,34 @@ export const weddingConfig = {
 
   /* ---------- Calendar button ---------- */
   calendar: {
-    title: "Wedding of Danh & Nghi",
-    description: "We cannot wait to celebrate with you.",
+    title: { en: "Wedding of Danh & Nghi", vi: "Lễ cưới Danh & Nghi" },
+    description: {
+      en: "We cannot wait to celebrate with you.",
+      vi: "Rất mong được chung vui cùng bạn.",
+    },
     location:
-      "White Palace Hoang Van Thu, 194 Hoàng Văn Thụ, Quận Phú Nhuận, Hồ Chí Minh 72108, Vietnam",
+      "White Palace Hoàng Văn Thụ, 194 Hoàng Văn Thụ, Quận Phú Nhuận, TP.Hồ Chí Minh 72108, Việt Nam",
   },
 
   /* ---------- Dress code ---------- */
   dressCode: {
-    title: "Dresscode",
+    title: { en: "Dresscode", vi: "Trang phục" },
     looks: [
       {
         icon: "dress",
-        title: "For Ladies",
-        text: "Kindly dress in an elegant long dress",
+        title: { en: "For Ladies", vi: "Dành cho Nữ" },
+        text: {
+          en: "Kindly dress in an elegant long dress",
+          vi: "Vui lòng mặc đầm dài thanh lịch (nếu có thể)",
+        },
       },
       {
         icon: "suit",
-        title: "For Gentlemen",
-        text: "Kindly dress in a formal suit",
+        title: { en: "For Gentlemen", vi: "Dành cho Nam" },
+        text: {
+          en: "Kindly dress in a formal suit",
+          vi: "Vui lòng mặc vest trang trọng (nếu có thể)",
+        },
       },
     ],
   },
@@ -135,9 +223,9 @@ export const weddingConfig = {
    * Leave mapEmbedUrl empty to auto-generate a map from the address.
    * Or paste Google Maps > Share > Embed a map > the src="..." URL. */
   venue: {
-    script: "The",
-    title: "Venue",
-    name: "White Palace Hoang Van Thu",
+    script: { en: "The", vi: "Địa điểm" },
+    title: { en: "Venue", vi: "Tiệc cưới" },
+    name: "White Palace Hoàng Văn Thụ",
     address: "194 Hoàng Văn Thụ, Quận Phú Nhuận, Hồ Chí Minh 72108, Vietnam",
     details: "",
     mapEmbedUrl: "",
@@ -150,38 +238,56 @@ export const weddingConfig = {
    *  2. Put them in /public/gallery and use src: '/gallery/01.jpg'.
    * Empty `src` shows an elegant placeholder tile. */
   gallery: {
-    script: "Our",
-    title: "Gallery",
+    script: { en: "Our", vi: "Album" },
+    title: { en: "Gallery", vi: "Ảnh cưới" },
     images: [
       {
         src: "/gallery/1.jpg",
-        alt: "Illustration of two wedding rings",
-        caption: "The rings",
+        alt: {
+          en: "Illustration of two wedding rings",
+          vi: "Hình minh họa hai chiếc nhẫn cưới",
+        },
+        caption: { en: "The rings", vi: "Nhẫn cưới" },
       },
       {
         src: "/gallery/2.jpg",
-        alt: "Illustration of two champagne flutes",
-        caption: "A toast to us",
+        alt: {
+          en: "Illustration of two champagne flutes",
+          vi: "Hình minh họa hai ly sâm panh",
+        },
+        caption: { en: "A toast to us", vi: "Nâng ly chúc mừng" },
       },
       {
         src: "/gallery/3.jpg",
-        alt: "Illustration of a chapel doorway with a rose arch",
-        caption: "The chapel",
+        alt: {
+          en: "Illustration of a chapel doorway with a rose arch",
+          vi: "Hình minh họa cửa nhà nguyện với cổng hoa hồng",
+        },
+        caption: { en: "The chapel", vi: "Nhà nguyện" },
       },
       {
         src: "/gallery/4.jpg",
-        alt: "Illustration of a rose bouquet",
-        caption: "The bouquet",
+        alt: {
+          en: "Illustration of a rose bouquet",
+          vi: "Hình minh họa bó hoa hồng",
+        },
+        caption: { en: "The bouquet", vi: "Bó hoa cưới" },
       },
       {
         src: "/gallery/5.jpg",
-        alt: "Illustration of a three-tier wedding cake",
-        caption: "Sweet beginnings",
+        alt: {
+          en: "Illustration of a three-tier wedding cake",
+          vi: "Hình minh họa bánh cưới ba tầng",
+        },
+        caption: { en: "Sweet beginnings", vi: "Khởi đầu ngọt ngào" },
       },
       {
         src: "/gallery/6.jpg",
-        alt: "Illustration of a sealed love letter",
-        caption: "Love letters",
+        alt: {
+          en: "Illustration of a sealed love letter",
+          vi: "Hình minh họa lá thư tình được niêm phong",
+        },
+        caption: { en: "Love letters", vi: "Thư tình" },
       },
     ],
   },
@@ -190,54 +296,69 @@ export const weddingConfig = {
    * endpoint: leave '' for demo mode (success animation only),
    * or paste a Formspree URL like 'https://formspree.io/f/xxxxxx'. */
   rsvp: {
-    script: "Kindly",
-    title: "RSVP",
-    deadline: "by the nineteenth of October",
-    maxGuests: 4,
-    meals: [
-      "Beef tenderloin",
-      "Herb-crusted salmon",
-      "Wild mushroom risotto (vegetarian)",
-      "Children's menu",
-    ],
-    endpoint: "",
-    acceptLabel: "Joyfully accepts",
-    declineLabel: "Regretfully declines",
+    script: { en: "Kindly", vi: "Xin vui lòng" },
+    title: { en: "RSVP", vi: "Xác nhận" },
+    deadline: {
+      en: "by the December 20",
+      vi: "trước ngày 20 tháng 12",
+    },
+    maxGuests: 8,
+    // Set VITE_RSVP_ENDPOINT in .env.local (git-ignored). Empty = demo mode.
+    endpoint: import.meta.env.VITE_RSVP_ENDPOINT || "",
+    acceptLabel: { en: "Joyfully accepts", vi: "Sẽ tham dự" },
+    declineLabel: { en: "Regretfully declines", vi: "Rất tiếc không thể đến" },
   },
 
   /* ---------- Gifts ---------- */
   registry: {
     enabled: true,
-    script: "Gifts",
-    title: "Registry",
-    intro:
-      "Your presence is the greatest gift. Should you wish to honour us with something more, we have shared a few options below.",
+    script: { en: "Gifts", vi: "Quà cưới" },
+    title: { en: "Registry", vi: "Mừng cưới" },
+    intro: {
+      en: "Your presence is the greatest gift. Should you wish to honour us with something more, we have shared a few options below.",
+      vi: "Sự hiện diện của bạn là món quà quý giá nhất. Nếu bạn muốn gửi thêm lời chúc phúc, chúng mình xin chia sẻ vài lựa chọn bên dưới.",
+    },
     items: [
       {
-        title: "Honeymoon fund",
-        description:
-          "We are dreaming of the Amalfi coast. A contribution toward our trip would mean the world.",
+        title: { en: "Honeymoon fund", vi: "Quỹ trăng mật" },
+        description: {
+          en: "We are dreaming of the Amalfi coast. A contribution toward our trip would mean the world.",
+          vi: "Chúng mình đang mơ về bờ biển Amalfi. Một chút đóng góp cho chuyến đi sẽ là niềm hạnh phúc lớn.",
+        },
         link: {
-          label: "Contribute to the fund",
+          label: { en: "Contribute to the fund", vi: "Góp vào quỹ" },
           url: "https://example.com/honeymoon",
         },
       },
       {
-        title: "Bank transfer",
-        description: "For guests who prefer a direct transfer.",
+        title: { en: "Bank transfer", vi: "Chuyển khoản" },
+        description: {
+          en: "For guests who prefer a direct transfer.",
+          vi: "Dành cho khách muốn chuyển khoản trực tiếp.",
+        },
         details: [
-          { label: "Account name", value: "Estelle & Ronald Hart" },
-          { label: "Bank", value: "First Heritage Bank" },
-          { label: "Account no.", value: "0123 4567 8910", copy: true },
-          { label: "Reference", value: "E&R Wedding", copy: true },
+          { label: { en: "Account name", vi: "Chủ tài khoản" }, value: "Danh" },
+          { label: { en: "Bank", vi: "Ngân hàng" }, value: "BOA" },
+          {
+            label: { en: "Account no.", vi: "Số tài khoản" },
+            value: "0123 4567 8910",
+            copy: true,
+          },
+          {
+            label: { en: "Reference", vi: "Nội dung" },
+            value: "D&N Wedding",
+            copy: true,
+          },
         ],
       },
       {
-        title: "Gift registry",
-        description:
-          "A small collection of things for our first home together.",
+        title: { en: "Gift registry", vi: "Danh sách quà" },
+        description: {
+          en: "A small collection of things for our first home together.",
+          vi: "Vài món đồ nhỏ cho tổ ấm đầu tiên của chúng mình.",
+        },
         link: {
-          label: "View our registry",
+          label: { en: "View our registry", vi: "Xem danh sách quà" },
           url: "https://example.com/registry",
         },
       },
@@ -248,15 +369,19 @@ export const weddingConfig = {
    * Leave url empty to use the page's own address. */
   qr: {
     url: "https://wedding.danhpham.dev",
-    caption:
-      "Scan to open this invitation on another phone or share it with your plus-one.",
+    caption: {
+      en: "Scan to open this invitation on another phone or share it with your plus-one.",
+      vi: "Quét mã để mở thiệp mời trên điện thoại khác hoặc chia sẻ với người đi cùng bạn.",
+    },
   },
 
   /* ---------- Footer ---------- */
   footer: {
-    script: "Thank you",
-    message:
-      "for being part of our story. We cannot wait to celebrate with you.",
+    script: { en: "Thank You", vi: "Cảm Ơn" },
+    message: {
+      en: "For being part of our story. We cannot wait to celebrate with you.",
+      vi: "Vì đã là một phần trong câu chuyện của chúng mình. Rất mong được chung vui cùng bạn.",
+    },
   },
 
   /* ---------- Music ----------
@@ -264,7 +389,7 @@ export const weddingConfig = {
   music: {
     enabled: true,
     src: "/music/wedding.mp3",
-    volume: 0.3,
+    volume: 0.5,
     startOnUnseal: true, // tapping the seal counts as a user gesture, so browsers allow play
   },
 

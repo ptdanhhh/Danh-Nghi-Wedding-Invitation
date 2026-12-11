@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { weddingConfig as config } from "../config/wedding.config";
+import { useConfig, useT } from "../i18n/LanguageContext";
 import { submitRSVP } from "../utils/rsvp";
 import Reveal from "./Reveal";
 import Crest from "./ornaments/Crest";
 import { CornerFlourishes, Divider } from "./ornaments/Ornaments";
 
-const EMPTY = { name: "", guests: "1", attending: "", meal: "", message: "" };
+const EMPTY = { name: "", guests: "1", attending: "", message: "" };
 
 export default function RSVPForm() {
+  const config = useConfig();
+  const t = useT();
   const { rsvp, couple } = config;
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
@@ -22,11 +24,8 @@ export default function RSVPForm() {
 
   const validate = () => {
     const er = {};
-    if (!form.name.trim())
-      er.name = "Enter your full name so we can find you on the guest list.";
-    if (!form.attending) er.attending = "Choose whether you can attend.";
-    if (form.attending === "yes" && rsvp.meals.length && !form.meal)
-      er.meal = "Choose a meal for your party.";
+    if (!form.name.trim()) er.name = "errName";
+    if (!form.attending) er.attending = "errAttending";
     setErrors(er);
     return Object.keys(er).length === 0;
   };
@@ -42,8 +41,8 @@ export default function RSVPForm() {
         rsvp.endpoint,
       );
       setStatus("sent");
-    } catch (err) {
-      setServerError(err.message);
+    } catch {
+      setServerError("errSend");
       setStatus("error");
     }
   };
@@ -91,8 +90,8 @@ export default function RSVPForm() {
                 exit={{ opacity: 0, y: -12, transition: { duration: 0.35 } }}
               >
                 <Field
-                  label="Full name"
-                  error={errors.name}
+                  label={t("fullName")}
+                  error={errors.name && t(errors.name)}
                   htmlFor="rsvp-name"
                 >
                   <input
@@ -101,12 +100,12 @@ export default function RSVPForm() {
                     value={form.name}
                     onChange={set("name")}
                     autoComplete="name"
-                    placeholder="As written on your invitation"
+                    placeholder={t("namePlaceholder")}
                   />
                 </Field>
 
                 <fieldset>
-                  <legend className="field-label">Will you attend?</legend>
+                  <legend className="field-label">{t("willYouAttend")}</legend>
                   <div
                     className="mt-2 grid grid-cols-2 gap-3"
                     role="radiogroup"
@@ -132,7 +131,7 @@ export default function RSVPForm() {
                     ))}
                   </div>
                   {errors.attending && (
-                    <p className="field-error">{errors.attending}</p>
+                    <p className="field-error">{t(errors.attending)}</p>
                   )}
                 </fieldset>
 
@@ -147,8 +146,8 @@ export default function RSVPForm() {
                       transition={{ duration: 0.4 }}
                       className="-m-1 space-y-6 overflow-hidden p-1"
                     >
-                      <div className="grid gap-6 sm:grid-cols-[8rem_1fr]">
-                        <Field label="Guests" htmlFor="rsvp-guests">
+                      <div className="sm:w-32">
+                        <Field label={t("guests")} htmlFor="rsvp-guests">
                           <select
                             id="rsvp-guests"
                             className="field"
@@ -162,48 +161,24 @@ export default function RSVPForm() {
                             ))}
                           </select>
                         </Field>
-                        {rsvp.meals.length > 0 && (
-                          <Field
-                            label="Meal preference"
-                            error={errors.meal}
-                            htmlFor="rsvp-meal"
-                          >
-                            <select
-                              id="rsvp-meal"
-                              className="field"
-                              value={form.meal}
-                              onChange={set("meal")}
-                            >
-                              <option value="">Select a meal</option>
-                              {rsvp.meals.map((m) => (
-                                <option key={m} value={m}>
-                                  {m}
-                                </option>
-                              ))}
-                            </select>
-                          </Field>
-                        )}
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                <Field
-                  label="A note for the couple (optional)"
-                  htmlFor="rsvp-message"
-                >
+                <Field label={t("noteLabel")} htmlFor="rsvp-message">
                   <textarea
                     id="rsvp-message"
                     rows={3}
                     className="field resize-none"
                     value={form.message}
                     onChange={set("message")}
-                    placeholder="Dietary needs, song requests, well wishes"
+                    placeholder={t("notePlaceholder")}
                   />
                 </Field>
 
                 {status === "error" && (
-                  <p className="field-error text-center">{serverError}</p>
+                  <p className="field-error text-center">{t(serverError)}</p>
                 )}
 
                 <div className="flex justify-center pt-2">
@@ -223,10 +198,10 @@ export default function RSVPForm() {
                             ease: "linear",
                           }}
                         />
-                        Sending
+                        {t("sending")}
                       </span>
                     ) : (
-                      "Send RSVP"
+                      t("sendRsvp")
                     )}
                   </button>
                 </div>
@@ -253,6 +228,7 @@ function Field({ label, error, htmlFor, children }) {
 
 /** Success state: a gold ring and check draw themselves in. */
 function Success({ name, attending, onReset }) {
+  const t = useT();
   const first = name.trim().split(" ")[0];
   return (
     <motion.div
@@ -292,7 +268,7 @@ function Success({ name, attending, onReset }) {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8 }}
       >
-        Thank you, {first}
+        {t("thankYou", { name: first })}
       </motion.p>
       <motion.p
         className="mt-3 max-w-xs text-lg leading-relaxed text-ink/75"
@@ -300,9 +276,7 @@ function Success({ name, attending, onReset }) {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 0.8 }}
       >
-        {attending
-          ? "Your RSVP is saved. We cannot wait to celebrate with you."
-          : "Your RSVP is saved. You will be missed, and we will raise a glass to you."}
+        {t(attending ? "savedAccept" : "savedDecline")}
       </motion.p>
       <motion.button
         type="button"
@@ -312,7 +286,7 @@ function Success({ name, attending, onReset }) {
         animate={{ opacity: 1 }}
         transition={{ delay: 2 }}
       >
-        Send another RSVP
+        {t("sendAnother")}
       </motion.button>
     </motion.div>
   );

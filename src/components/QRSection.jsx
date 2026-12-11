@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
-import { weddingConfig as config } from '../config/wedding.config'
+import { useConfig, useT } from '../i18n/LanguageContext'
 import Reveal from './Reveal'
 import { CornerFlourish } from './ornaments/Ornaments'
 
 export default function QRSection() {
+  const config = useConfig()
+  const t = useT()
   const { qr, couple } = config
   const [url, setUrl] = useState(qr.url)
 
@@ -15,8 +17,8 @@ export default function QRSection() {
   return (
     <section id="share" className="paper-noise bg-ivory-deep px-5 py-24 sm:py-28">
       <Reveal className="mx-auto flex max-w-md flex-col items-center text-center">
-        <p className="font-script text-4xl text-gold sm:text-5xl">Share the</p>
-        <h2 className="-mt-1 text-2xl font-medium uppercase tracking-invite text-wine sm:text-3xl">Invitation</h2>
+        <p className="font-script text-4xl text-gold sm:text-5xl">{t('shareScript')}</p>
+        <h2 className="-mt-1 text-2xl font-medium uppercase tracking-invite text-wine sm:text-3xl">{t('shareTitle')}</h2>
 
         <div className="lift relative mt-10 bg-ivory p-7 shadow-[0_20px_40px_-20px_rgba(60,20,20,.35)]">
           <CornerFlourish className="absolute -left-2 -top-2 w-10" />
@@ -28,7 +30,7 @@ export default function QRSection() {
               bgColor="transparent"
               fgColor={config.theme.colors.wine}
               level="M"
-              title={`QR code for ${couple.partnerOne} and ${couple.partnerTwo}'s invitation`}
+              title={t('qrTitle', { one: couple.partnerOne, two: couple.partnerTwo })}
             />
           )}
         </div>

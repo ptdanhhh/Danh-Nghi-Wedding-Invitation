@@ -16,6 +16,7 @@ import GiftRegistry from "./components/GiftRegistry";
 import QRSection from "./components/QRSection";
 import Footer from "./components/Footer";
 import MusicToggle from "./components/MusicToggle";
+import LanguageToggle from "./components/LanguageToggle";
 import ScrollProgress from "./components/ScrollProgress";
 import DressCode from "./components/Dresscode";
 
@@ -54,6 +55,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
+      <LanguageToggle />
       <MusicToggle
         visible={opened && music.available}
         playing={music.playing}
@@ -66,10 +68,10 @@ export default function App() {
         <Hero ready={unsealed} />
         <Countdown />
         <OurStory />
+        <Gallery />
         <EventDetails />
         <DressCode />
         <Venue />
-        <Gallery />
         <RSVPForm />
         {/* <GiftRegistry /> */}
         <QRSection />

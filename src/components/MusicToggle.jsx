@@ -1,8 +1,10 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useT } from "../i18n/LanguageContext";
 
 /** Fixed music button. Pulses and shows moving bars while playing. */
 export default function MusicToggle({ playing, onToggle, visible }) {
   const reduce = useReducedMotion();
+  const t = useT();
   return (
     <AnimatePresence>
       {visible && (
@@ -10,7 +12,7 @@ export default function MusicToggle({ playing, onToggle, visible }) {
           type="button"
           onClick={onToggle}
           aria-pressed={playing}
-          aria-label={playing ? "Mute music" : "Play music"}
+          aria-label={t(playing ? "muteMusic" : "playMusic")}
           className="fixed right-4 bottom-[max(10rem,env(safe-area-inset-top))] z-[55] flex h-12 w-12 items-center justify-center rounded-full border border-gold/60 bg-wine-deep/80 text-gold-light shadow-lg backdrop-blur-md transition-transform hover:scale-105"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}

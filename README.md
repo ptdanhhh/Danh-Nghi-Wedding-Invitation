@@ -56,7 +56,7 @@ src/
   config/wedding.config.js   ← edit this
   App.jsx                    page assembly, music + scroll lock
   components/
-    EnvelopeIntro.jsx        loader → seal crack → flaps → card reveal (timings in TIMELINE)
+    EnvelopeIntro.jsx        loader → curtain → flaps → card reveal (timings in TIMELINE)
     WaxSeal.jsx              champagne wax seal + crack animation
     Hero.jsx  Countdown.jsx  OurStory.jsx  EventDetails.jsx  Venue.jsx
     Gallery.jsx  RSVPForm.jsx  GiftRegistry.jsx  QRSection.jsx  Footer.jsx

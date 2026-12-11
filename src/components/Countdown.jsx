@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { weddingConfig as config } from '../config/wedding.config'
+import { useConfig, useT } from '../i18n/LanguageContext'
 import { useCountdown } from '../hooks/useCountdown'
 import SectionTitle from './SectionTitle'
 import Reveal from './Reveal'
@@ -28,6 +28,8 @@ function Unit({ value, label }) {
 }
 
 export default function Countdown() {
+  const config = useConfig()
+  const tr = useT()
   const { countdown, date } = config
   const t = useCountdown(date.iso)
 
@@ -39,10 +41,10 @@ export default function Countdown() {
           <p className="text-center text-2xl italic text-wine">{countdown.afterMessage}</p>
         ) : (
           <div className="flex divide-x divide-gold/40" role="timer" aria-live="off">
-            <Unit value={t.days} label={t.days === 1 ? 'day' : 'days'} />
-            <Unit value={t.hours} label="hours" />
-            <Unit value={t.minutes} label="minutes" />
-            <Unit value={t.seconds} label="seconds" />
+            <Unit value={t.days} label={tr(t.days === 1 ? 'day' : 'days')} />
+            <Unit value={t.hours} label={tr('hours')} />
+            <Unit value={t.minutes} label={tr('minutes')} />
+            <Unit value={t.seconds} label={tr('seconds')} />
           </div>
         )}
       </Reveal>

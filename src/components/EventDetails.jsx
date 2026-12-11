@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { weddingConfig as config } from "../config/wedding.config";
+import { useConfig, useT } from "../i18n/LanguageContext";
 import { downloadIcs, googleCalendarUrl } from "../utils/calendar";
 import SectionTitle from "./SectionTitle";
 import Reveal from "./Reveal";
@@ -8,6 +8,8 @@ import Icon from "./ornaments/Icons";
 
 /** The day's program as a vertical timeline, plus "Add to calendar". */
 export default function EventDetails() {
+  const config = useConfig();
+  const t = useT();
   const { events, calendar, date } = config;
   const [menuOpen, setMenuOpen] = useState(false);
   const calEvent = { ...calendar, startIso: date.iso, endIso: date.endIso };
@@ -67,7 +69,7 @@ export default function EventDetails() {
             aria-expanded={menuOpen}
             className="btn-gold"
           >
-            Add to calendar
+            {t("addToCalendar")}
           </button>
           <AnimatePresence>
             {menuOpen && (
@@ -85,14 +87,14 @@ export default function EventDetails() {
                     rel="noreferrer"
                     className="btn-outline-light"
                   >
-                    Google Calendar
+                    {t("googleCalendar")}
                   </a>
                   <button
                     type="button"
                     onClick={() => downloadIcs(calEvent)}
                     className="btn-outline-light"
                   >
-                    Apple / Outlook (.ics)
+                    {t("icsCalendar")}
                   </button>
                 </div>
               </motion.div>

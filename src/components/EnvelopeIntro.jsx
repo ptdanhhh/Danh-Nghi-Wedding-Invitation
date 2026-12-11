@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { weddingConfig as config } from "../config/wedding.config";
+import { useConfig, useT } from "../i18n/LanguageContext";
 import WaxSeal from "./WaxSeal";
 import Botanical from "./ornaments/Botanical";
 
@@ -15,6 +15,8 @@ export default function EnvelopeIntro({ onUnseal, onComplete }) {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const duration = reduce ? 10 : SLIDE_MS;
+  const config = useConfig();
+  const t = useT();
   const { intro } = config;
 
   useEffect(() => {
@@ -51,7 +53,7 @@ export default function EnvelopeIntro({ onUnseal, onComplete }) {
           type="button"
           onClick={unseal}
           disabled={open}
-          aria-label="Open the invitation"
+          aria-label={t("openInvitation")}
           className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline-offset-8"
         >
           <WaxSeal className="h-36 w-36" />

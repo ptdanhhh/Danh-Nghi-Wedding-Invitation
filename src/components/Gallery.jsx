@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { weddingConfig as config } from "../config/wedding.config";
+import { useConfig, useT } from "../i18n/LanguageContext";
 import SectionTitle from "./SectionTitle";
 import Reveal from "./Reveal";
 import Crest from "./ornaments/Crest";
@@ -8,6 +8,7 @@ import Botanical from "./ornaments/Botanical";
 
 /** Placeholder shown until the buyer adds a real photo. */
 function PhotoPlaceholder({ caption, seed }) {
+  const config = useConfig();
   return (
     <div className="paper-noise absolute inset-0 flex flex-col items-center justify-center bg-wine text-center">
       <Botanical seed={seed} count={4} />
@@ -26,13 +27,18 @@ function PhotoPlaceholder({ caption, seed }) {
 const SHAPES = ["row-span-2", "", "", "row-span-2", "", ""];
 
 export default function Gallery() {
-  const { gallery } = config;
+  const { gallery } = useConfig();
+  const t = useT();
   const images = gallery.images;
   const [active, setActive] = useState(null);
+  const [dir, setDir] = useState(0); // -1 prev, 1 next: which side the new photo enters from
 
   const close = useCallback(() => setActive(null), []);
   const step = useCallback(
-    (dir) => setActive((i) => (i + dir + images.length) % images.length),
+    (d) => {
+      setDir(d);
+      setActive((i) => (i + d + images.length) % images.length);
+    },
     [images.length],
   );
 
@@ -59,9 +65,12 @@ export default function Gallery() {
           >
             <button
               type="button"
-              onClick={() => setActive(i)}
+              onClick={() => {
+                setDir(0);
+                setActive(i);
+              }}
               className="group relative block h-full w-full overflow-hidden border border-gold/40 p-1.5"
-              aria-label={`Open photo: ${img.alt}`}
+              aria-label={t("openPhoto", { alt: img.alt })}
             >
               <div className="relative h-full w-full overflow-hidden">
                 {img.src ? (
@@ -95,11 +104,19 @@ export default function Gallery() {
           >
             <motion.figure
               key={active}
-              className="relative w-full max-w-lg"
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
+              className="relative w-full max-w-lg touch-pan-y select-none"
+              initial={{ opacity: 0, scale: 0.96, x: dir * 80 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
               transition={{ duration: 0.4 }}
               onClick={(e) => e.stopPropagation()}
+              /* Swipe left/right to change photo (mainly for touch screens) */
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.6}
+              onDragEnd={(_, { offset, velocity }) => {
+                if (offset.x < -60 || velocity.x < -500) step(1);
+                else if (offset.x > 60 || velocity.x > 500) step(-1);
+              }}
             >
               <div className="relative aspect-[4/5] overflow-hidden border border-gold/50 p-2">
                 <div className="relative h-full w-full overflow-hidden">
@@ -107,7 +124,8 @@ export default function Gallery() {
                     <img
                       src={images[active].src}
                       alt={images[active].alt}
-                      className="h-full w-full object-cover"
+                      draggable={false}
+                      className="pointer-events-none h-full w-full object-cover"
                     />
                   ) : (
                     <PhotoPlaceholder
@@ -128,10 +146,21 @@ export default function Gallery() {
                 e.stopPropagation();
                 step(-1);
               }}
-              className="lightbox-btn left-3 sm:left-8"
-              aria-label="Previous photo"
+              className="lightbox-btn left-3 hidden sm:left-8 sm:flex"
+              aria-label={t("previousPhoto")}
             >
-              ‹
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 5 L8 12 L15 19" />
+              </svg>
             </button>
             <button
               type="button"
@@ -139,18 +168,39 @@ export default function Gallery() {
                 e.stopPropagation();
                 step(1);
               }}
-              className="lightbox-btn right-3 sm:right-8"
-              aria-label="Next photo"
+              className="lightbox-btn right-3 hidden sm:right-8 sm:flex"
+              aria-label={t("nextPhoto")}
             >
-              ›
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 5 L16 12 L9 19" />
+              </svg>
             </button>
             <button
               type="button"
               onClick={close}
               className="lightbox-btn right-3 top-5 translate-y-0 sm:right-8"
-              aria-label="Close"
+              aria-label={t("close")}
             >
-              ×
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6 L18 18 M18 6 L6 18" />
+              </svg>
             </button>
           </motion.div>
         )}

@@ -1,9 +1,10 @@
-import { weddingConfig as config } from "../config/wedding.config";
+import { useConfig, useT } from "../i18n/LanguageContext";
 import SectionTitle from "./SectionTitle";
 import Reveal from "./Reveal";
 
 export default function Venue() {
-  const { venue } = config;
+  const { venue } = useConfig();
+  const t = useT();
   const q = encodeURIComponent(`${venue.name}, ${venue.address}`);
   const embed =
     venue.mapEmbedUrl || `https://www.google.com/maps?q=${q}&output=embed`;
@@ -29,7 +30,7 @@ export default function Venue() {
             rel="noreferrer"
             className="btn-wine mt-8 inline-flex"
           >
-            Get directions
+            {t("getDirections")}
           </a>
         </Reveal>
 
@@ -37,7 +38,7 @@ export default function Venue() {
           <div className="relative border border-gold/50 p-2">
             <div className="relative aspect-[4/3] overflow-hidden bg-ivory-deep">
               <iframe
-                title={`Map to ${venue.name}`}
+                title={t("mapTo", { name: venue.name })}
                 src={embed}
                 className="absolute inset-0 h-full w-full border-0 [filter:grayscale(.35)_sepia(.25)]"
                 loading="lazy"

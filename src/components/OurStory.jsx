@@ -1,10 +1,10 @@
-import { weddingConfig as config } from "../config/wedding.config";
+import { useConfig } from "../i18n/LanguageContext";
 import SectionTitle from "./SectionTitle";
 import Reveal from "./Reveal";
 import { CornerFlourishes } from "./ornaments/Ornaments";
 
 export default function OurStory() {
-  const { story } = config;
+  const { story } = useConfig();
   return (
     <section
       id="story"

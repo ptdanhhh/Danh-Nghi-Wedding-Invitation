@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { weddingConfig as config } from '../config/wedding.config'
+import { useConfig, useT } from '../i18n/LanguageContext'
 import SectionTitle from './SectionTitle'
 import Reveal from './Reveal'
 
 function CopyButton({ value }) {
+  const t = useT()
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try {
@@ -17,7 +18,7 @@ function CopyButton({ value }) {
   }
   return (
     <button type="button" onClick={copy} className="ml-3 text-sm italic text-wine underline decoration-gold/60 underline-offset-4">
-      {copied ? 'Copied' : 'Copy'}
+      {t(copied ? 'copied' : 'copy')}
     </button>
   )
 }
@@ -77,7 +78,7 @@ function Item({ item, open, onToggle, index }) {
 }
 
 export default function GiftRegistry() {
-  const { registry } = config
+  const { registry } = useConfig()
   const [open, setOpen] = useState(null)
   if (!registry.enabled) return null
 
