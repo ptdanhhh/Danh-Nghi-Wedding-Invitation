@@ -18,7 +18,7 @@ import Footer from "./components/Footer";
 import MusicToggle from "./components/MusicToggle";
 import LanguageToggle from "./components/LanguageToggle";
 import ScrollProgress from "./components/ScrollProgress";
-import DressCode from "./components/Dresscode";
+import DressCode from "./components/DressCode";
 
 // Apply colours + fonts before first paint
 applyTheme(config.theme);
