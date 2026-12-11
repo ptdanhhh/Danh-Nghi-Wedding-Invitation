@@ -368,7 +368,7 @@ export const weddingConfig = {
   /* ---------- QR code ----------
    * Leave url empty to use the page's own address. */
   qr: {
-    url: "https://wedding.danhpham.dev",
+    url: "https://danh-nghi-wedding.danhpham.dev",
     caption: {
       en: "Scan to open this invitation on another phone or share it with your plus-one.",
       vi: "Quét mã để mở thiệp mời trên điện thoại khác hoặc chia sẻ với người đi cùng bạn.",
