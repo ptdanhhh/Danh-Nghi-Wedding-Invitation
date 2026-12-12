@@ -61,9 +61,9 @@ src/
     Hero.jsx  Countdown.jsx  OurStory.jsx  EventDetails.jsx  Venue.jsx
     Gallery.jsx  RSVPForm.jsx  GiftRegistry.jsx  QRSection.jsx  Footer.jsx
     MusicToggle.jsx  ScrollProgress.jsx  Reveal.jsx  SectionTitle.jsx
-    ornaments/               Crest, Botanical (embossed grasses), corner flourishes, dividers, icons
+    ornaments/               Crest, corner flourishes, dividers, icons
   hooks/                     useCountdown, useBackgroundMusic
-  utils/                     theme, calendar (.ics + Google), rsvp, botanical generators
+  utils/                     theme, calendar (.ics + Google), rsvp
 ```
 
 ## Accessibility

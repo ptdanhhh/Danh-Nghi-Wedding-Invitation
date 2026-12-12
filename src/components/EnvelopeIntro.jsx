@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useConfig, useT } from "../i18n/LanguageContext";
 import WaxSeal from "./WaxSeal";
-import Botanical from "./ornaments/Botanical";
 
 /**
  * CURTAIN OPENING

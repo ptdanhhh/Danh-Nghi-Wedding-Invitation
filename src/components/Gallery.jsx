@@ -4,14 +4,12 @@ import { useConfig, useT } from "../i18n/LanguageContext";
 import SectionTitle from "./SectionTitle";
 import Reveal from "./Reveal";
 import Crest from "./ornaments/Crest";
-import Botanical from "./ornaments/Botanical";
 
 /** Placeholder shown until the buyer adds a real photo. */
-function PhotoPlaceholder({ caption, seed }) {
+function PhotoPlaceholder({ caption }) {
   const config = useConfig();
   return (
     <div className="paper-noise absolute inset-0 flex flex-col items-center justify-center bg-wine text-center">
-      <Botanical seed={seed} count={4} />
       <Crest
         initials={config.couple.initials}
         className="relative w-12 opacity-80"
@@ -99,7 +97,7 @@ export default function Gallery() {
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (
-                  <PhotoPlaceholder caption={img.caption} seed={200 + i} />
+                  <PhotoPlaceholder caption={img.caption} />
                 )}
               </div>
             </button>
@@ -154,10 +152,7 @@ export default function Gallery() {
                         className="pointer-events-none h-full w-full object-cover"
                       />
                     ) : (
-                      <PhotoPlaceholder
-                        caption={images[active].caption}
-                        seed={200 + active}
-                      />
+                      <PhotoPlaceholder caption={images[active].caption} />
                     )}
                   </div>
                 </div>
