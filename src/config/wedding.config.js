@@ -261,8 +261,8 @@ export const weddingConfig = {
     title: { en: "Gallery", vi: "Ảnh cưới" },
     images: [
       {
-        src: "/gallery/1.webp",
-        thumb: "/gallery/1-thumb.webp",
+        src: "/gallery/1-v2.webp",
+        thumb: "/gallery/1-v2-thumb.webp",
         alt: {
           en: "Timeless",
           vi: "Timeless",
@@ -270,8 +270,8 @@ export const weddingConfig = {
         caption: { en: "Timeless", vi: "Timeless" },
       },
       {
-        src: "/gallery/2.webp",
-        thumb: "/gallery/2-thumb.webp",
+        src: "/gallery/2-v2.webp",
+        thumb: "/gallery/2-v2-thumb.webp",
         alt: {
           en: "Cheer",
           vi: "Cheer",
@@ -279,8 +279,8 @@ export const weddingConfig = {
         caption: { en: "Cheer", vi: "Cheer" },
       },
       {
-        src: "/gallery/3.webp",
-        thumb: "/gallery/3-thumb.webp",
+        src: "/gallery/3-v2.webp",
+        thumb: "/gallery/3-v2-thumb.webp",
         alt: {
           en: "Golden Hour",
           vi: "Golden Hour",
@@ -288,8 +288,8 @@ export const weddingConfig = {
         caption: { en: "Golden Hour", vi: "Golden Hour" },
       },
       {
-        src: "/gallery/4.webp",
-        thumb: "/gallery/4-thumb.webp",
+        src: "/gallery/4-v2.webp",
+        thumb: "/gallery/4-v2-thumb.webp",
         alt: {
           en: "20.12.2026",
           vi: "20.12.2026",
@@ -297,8 +297,8 @@ export const weddingConfig = {
         caption: { en: "20.12.2026", vi: "20.12.2026" },
       },
       {
-        src: "/gallery/5.webp",
-        thumb: "/gallery/5-thumb.webp",
+        src: "/gallery/5-v2.webp",
+        thumb: "/gallery/5-v2-thumb.webp",
         alt: {
           en: "Stillness in the Grandeur",
           vi: "Stillness in the Grandeur",
@@ -309,8 +309,8 @@ export const weddingConfig = {
         },
       },
       {
-        src: "/gallery/6.webp",
-        thumb: "/gallery/6-thumb.webp",
+        src: "/gallery/6-v2.webp",
+        thumb: "/gallery/6-v2-thumb.webp",
         alt: {
           en: "Two Hearts, One Frame",
           vi: "Two Hearts, One Frame",
@@ -318,6 +318,18 @@ export const weddingConfig = {
         caption: {
           en: "Two Hearts, One Frame",
           vi: "Two Hearts, One Frame",
+        },
+      },
+      {
+        src: "/gallery/7-v2.webp",
+        thumb: "/gallery/7-v2-thumb.webp",
+        alt: {
+          en: "Chapter One",
+          vi: "Chapter One",
+        },
+        caption: {
+          en: "Chapter One",
+          vi: "Chapter One",
         },
       },
     ],
