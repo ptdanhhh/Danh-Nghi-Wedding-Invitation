@@ -273,10 +273,10 @@ export const weddingConfig = {
         src: "/gallery/2-v2.webp",
         thumb: "/gallery/2-v2-thumb.webp",
         alt: {
-          en: "Cheer",
-          vi: "Cheer",
+          en: "Old fashioned",
+          vi: "Old fashioned",
         },
-        caption: { en: "Cheer", vi: "Cheer" },
+        caption: { en: "Old fashioned", vi: "Old fashioned" },
       },
       {
         src: "/gallery/3-v2.webp",
