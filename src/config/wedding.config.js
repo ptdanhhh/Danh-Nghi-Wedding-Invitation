@@ -318,8 +318,8 @@ export const weddingConfig = {
    * endpoint: leave '' for demo mode (success animation only),
    * or paste a Formspree URL like 'https://formspree.io/f/xxxxxx'. */
   rsvp: {
-    script: { en: "Kindly", vi: "Xin vui lòng" },
-    title: { en: "RSVP", vi: "Xác nhận" },
+    script: { en: "Kindly", vi: "Gửi" },
+    title: { en: "RSVP", vi: "Lời Yêu Thương" },
     deadline: {
       en: "by the December 20",
       vi: "trước ngày 20 tháng 12",
