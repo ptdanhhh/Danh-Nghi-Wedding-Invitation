@@ -26,6 +26,13 @@ function PhotoPlaceholder({ caption, seed }) {
 // Varied tile shapes for an editorial rhythm (repeats every 6 photos)
 const SHAPES = ["row-span-2", "", "", "row-span-2", "", ""];
 
+// Lightbox photo transitions; `d` is the swipe direction (-1 prev, 1 next, 0 open)
+const slideVariants = {
+  enter: (d) => ({ opacity: 0, scale: 0.96, x: d * 80 }),
+  center: { opacity: 1, scale: 1, x: 0, transition: { duration: 0.4 } },
+  exit: (d) => ({ opacity: 0, x: d * -80, transition: { duration: 0.25 } }),
+};
+
 export default function Gallery() {
   const { gallery } = useConfig();
   const t = useT();
@@ -107,49 +114,58 @@ export default function Gallery() {
             className="fixed inset-0 z-[60] flex items-center justify-center bg-wine-deep/95 p-5 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            /* pointer-events: none while fading out, so a closing (or stuck)
+               overlay can never swallow taps meant for the page underneath */
+            exit={{ opacity: 0, pointerEvents: "none" }}
             onClick={close}
             role="dialog"
             aria-modal="true"
             aria-label={images[active].alt}
           >
-            <motion.figure
-              key={active}
-              className="relative w-full max-w-lg touch-pan-y select-none"
-              initial={{ opacity: 0, scale: 0.96, x: dir * 80 }}
-              animate={{ opacity: 1, scale: 1, x: 0 }}
-              transition={{ duration: 0.4 }}
-              onClick={(e) => e.stopPropagation()}
-              /* Swipe left/right to change photo (mainly for touch screens) */
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.6}
-              onDragEnd={(_, { offset, velocity }) => {
-                if (offset.x < -60 || velocity.x < -500) step(1);
-                else if (offset.x > 60 || velocity.x > 500) step(-1);
-              }}
-            >
-              <div className="relative aspect-[4/5] overflow-hidden border border-gold/50 p-2">
-                <div className="relative h-full w-full overflow-hidden">
-                  {images[active].src ? (
-                    <img
-                      src={images[active].src}
-                      alt={images[active].alt}
-                      draggable={false}
-                      className="pointer-events-none h-full w-full object-cover"
-                    />
-                  ) : (
-                    <PhotoPlaceholder
-                      caption={images[active].caption}
-                      seed={200 + active}
-                    />
-                  )}
+            {/* Own AnimatePresence for the swapping photo: remounting a keyed
+                child directly inside the outer one left the overlay stuck
+                (invisible but blocking taps) after changing photos. */}
+            <AnimatePresence initial={false} mode="popLayout" custom={dir}>
+              <motion.figure
+                key={active}
+                custom={dir}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="relative w-full max-w-lg touch-pan-y select-none"
+                onClick={(e) => e.stopPropagation()}
+                /* Swipe left/right to change photo (mainly for touch screens) */
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.6}
+                onDragEnd={(_, { offset, velocity }) => {
+                  if (offset.x < -60 || velocity.x < -500) step(1);
+                  else if (offset.x > 60 || velocity.x > 500) step(-1);
+                }}
+              >
+                <div className="relative aspect-[4/5] overflow-hidden border border-gold/50 p-2">
+                  <div className="relative h-full w-full overflow-hidden">
+                    {images[active].src ? (
+                      <img
+                        src={images[active].src}
+                        alt={images[active].alt}
+                        draggable={false}
+                        className="pointer-events-none h-full w-full object-cover"
+                      />
+                    ) : (
+                      <PhotoPlaceholder
+                        caption={images[active].caption}
+                        seed={200 + active}
+                      />
+                    )}
+                  </div>
                 </div>
-              </div>
-              <figcaption className="mt-4 text-center font-script text-3xl text-gold-light">
-                {images[active].caption}
-              </figcaption>
-            </motion.figure>
+                <figcaption className="mt-4 text-center font-script text-3xl text-gold-light">
+                  {images[active].caption}
+                </figcaption>
+              </motion.figure>
+            </AnimatePresence>
 
             <button
               type="button"
