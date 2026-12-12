@@ -308,7 +308,7 @@ export const weddingConfig = {
         },
         caption: {
           en: "Two Hearts, One Frame",
-          vi: "Thư Two Hearts, One Frame",
+          vi: "Two Hearts, One Frame",
         },
       },
     ],
