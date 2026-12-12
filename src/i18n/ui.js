@@ -11,7 +11,10 @@ export const ui = {
 
   /* Envelope + hero */
   openInvitation: { en: "Open the invitation", vi: "Mở thiệp mời" },
-  scrollToCountdown: { en: "Scroll to the countdown", vi: "Cuộn xuống phần đếm ngược" },
+  scrollToCountdown: {
+    en: "Scroll to the countdown",
+    vi: "Cuộn xuống phần đếm ngược",
+  },
 
   /* Countdown */
   day: { en: "day", vi: "ngày" },
@@ -30,6 +33,7 @@ export const ui = {
   mapTo: { en: "Map to {name}", vi: "Bản đồ đến {name}" },
 
   /* Gallery */
+  galleryHint: { en: "Tap a photo to view", vi: "Chạm vào ảnh để xem" },
   openPhoto: { en: "Open photo: {alt}", vi: "Xem ảnh: {alt}" },
   previousPhoto: { en: "Previous photo", vi: "Ảnh trước" },
   nextPhoto: { en: "Next photo", vi: "Ảnh tiếp theo" },
@@ -37,7 +41,10 @@ export const ui = {
 
   /* RSVP */
   fullName: { en: "Full name", vi: "Họ và tên" },
-  namePlaceholder: { en: "As written on your invitation", vi: "Như ghi trên thiệp mời" },
+  namePlaceholder: {
+    en: "As written on your invitation",
+    vi: "Như ghi trên thiệp mời",
+  },
   willYouAttend: { en: "Will you attend?", vi: "Bạn sẽ tham dự chứ?" },
   guests: { en: "Guests", vi: "Số khách" },
   noteLabel: {

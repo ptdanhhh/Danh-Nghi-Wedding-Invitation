@@ -71,6 +71,11 @@ export default function Gallery() {
   return (
     <section id="gallery" className="bg-ivory px-4 py-24 sm:py-32">
       <SectionTitle script={gallery.script} title={gallery.title} />
+      <Reveal>
+        <p className="-mt-8 mb-8 text-center text-sm italic text-wine/60 sm:-mt-10 sm:mb-10">
+          {t("galleryHint")}
+        </p>
+      </Reveal>
       <div className="mx-auto grid max-w-5xl auto-rows-[9.5rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 md:grid-cols-3">
         {images.map((img, i) => (
           <Reveal

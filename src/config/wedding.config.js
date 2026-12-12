@@ -287,15 +287,15 @@ export const weddingConfig = {
         },
         caption: { en: "Golden Hour", vi: "Golden Hour" },
       },
-      {
-        src: "/gallery/4-v2.webp",
-        thumb: "/gallery/4-v2-thumb.webp",
-        alt: {
-          en: "20.12.2026",
-          vi: "20.12.2026",
-        },
-        caption: { en: "20.12.2026", vi: "20.12.2026" },
-      },
+      // {
+      //   src: "/gallery/4-v2.webp",
+      //   thumb: "/gallery/4-v2-thumb.webp",
+      //   alt: {
+      //     en: "20.12.2026",
+      //     vi: "20.12.2026",
+      //   },
+      //   caption: { en: "20.12.2026", vi: "20.12.2026" },
+      // },
       {
         src: "/gallery/5-v2.webp",
         thumb: "/gallery/5-v2-thumb.webp",
