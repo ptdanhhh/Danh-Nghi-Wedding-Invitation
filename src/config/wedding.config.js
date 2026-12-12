@@ -109,7 +109,7 @@ export const weddingConfig = {
         icon: "arch",
         time: { en: "7:30 AM", vi: "7:30 sáng" },
         title: { en: "Bride's Procession", vi: "Rước Dâu" },
-        location: { en: "Bride's home", vi: "Nhà cô dâu" },
+        location: { en: "Nghi's Home", vi: "Nhà cô dâu" },
         note: {
           en: "023 lot A Lac Long Quan Apartment, Ward Hoa Binh, HCMC",
           vi: "023 lô A chung cư Lạc Long Quân, P.5, Q.11",
