@@ -53,6 +53,16 @@ export default function Gallery() {
     return () => window.removeEventListener("keydown", onKey);
   }, [active, close, step]);
 
+  // Warm the browser cache with the neighbouring full-size photos so
+  // swiping/arrowing in the lightbox shows them instantly.
+  useEffect(() => {
+    if (active === null) return;
+    [1, -1].forEach((d) => {
+      const src = images[(active + d + images.length) % images.length].src;
+      if (src) new Image().src = src;
+    });
+  }, [active, images]);
+
   return (
     <section id="gallery" className="bg-ivory px-4 py-24 sm:py-32">
       <SectionTitle script={gallery.script} title={gallery.title} />
@@ -75,9 +85,10 @@ export default function Gallery() {
               <div className="relative h-full w-full overflow-hidden">
                 {img.src ? (
                   <img
-                    src={img.src}
+                    src={img.thumb || img.src}
                     alt={img.alt}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (

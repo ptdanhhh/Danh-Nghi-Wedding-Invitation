@@ -244,14 +244,16 @@ export const weddingConfig = {
   /* ---------- Gallery ----------
    * Two ways to add the couple's photos:
    *  1. Import them at the top of this file (like the demo artwork), or
-   *  2. Put them in /public/gallery and use src: '/gallery/01.jpg'.
+   *  2. Put them in /public/gallery and use src: "/gallery/1.webp" (lightbox)
+   *     plus optional thumb: "/gallery/1-thumb.webp" (smaller grid image).
    * Empty `src` shows an elegant placeholder tile. */
   gallery: {
     script: { en: "Our", vi: "Album" },
     title: { en: "Gallery", vi: "Ảnh cưới" },
     images: [
       {
-        src: "/gallery/1.jpg",
+        src: "/gallery/1.webp",
+        thumb: "/gallery/1-thumb.webp",
         alt: {
           en: "Illustration of two wedding rings",
           vi: "Hình minh họa hai chiếc nhẫn cưới",
@@ -259,7 +261,8 @@ export const weddingConfig = {
         caption: { en: "The rings", vi: "Nhẫn cưới" },
       },
       {
-        src: "/gallery/2.jpg",
+        src: "/gallery/2.webp",
+        thumb: "/gallery/2-thumb.webp",
         alt: {
           en: "Illustration of two champagne flutes",
           vi: "Hình minh họa hai ly sâm panh",
@@ -267,7 +270,8 @@ export const weddingConfig = {
         caption: { en: "A toast to us", vi: "Nâng ly chúc mừng" },
       },
       {
-        src: "/gallery/3.jpg",
+        src: "/gallery/3.webp",
+        thumb: "/gallery/3-thumb.webp",
         alt: {
           en: "Illustration of a chapel doorway with a rose arch",
           vi: "Hình minh họa cửa nhà nguyện với cổng hoa hồng",
@@ -275,7 +279,8 @@ export const weddingConfig = {
         caption: { en: "The chapel", vi: "Nhà nguyện" },
       },
       {
-        src: "/gallery/4.jpg",
+        src: "/gallery/4.webp",
+        thumb: "/gallery/4-thumb.webp",
         alt: {
           en: "Illustration of a rose bouquet",
           vi: "Hình minh họa bó hoa hồng",
@@ -283,7 +288,8 @@ export const weddingConfig = {
         caption: { en: "The bouquet", vi: "Bó hoa cưới" },
       },
       {
-        src: "/gallery/5.jpg",
+        src: "/gallery/5.webp",
+        thumb: "/gallery/5-thumb.webp",
         alt: {
           en: "Illustration of a three-tier wedding cake",
           vi: "Hình minh họa bánh cưới ba tầng",
@@ -291,7 +297,8 @@ export const weddingConfig = {
         caption: { en: "Sweet beginnings", vi: "Khởi đầu ngọt ngào" },
       },
       {
-        src: "/gallery/6.jpg",
+        src: "/gallery/6.webp",
+        thumb: "/gallery/6-thumb.webp",
         alt: {
           en: "Illustration of a sealed love letter",
           vi: "Hình minh họa lá thư tình được niêm phong",
