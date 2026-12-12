@@ -1,11 +1,16 @@
 // Cloudflare Workers config: serves the Vite build (dist/) as a static site.
 // "name" must match the project name in the Cloudflare dashboard.
+// worker/index.js runs only for the HTML page, to pass the visitor's country
+// to the app (used when language.default is "geo" in wedding.config.js).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "danh-nghi-wedding-invitation",
   "compatibility_date": "2026-12-01",
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/", "/index.html"]
   }
 }

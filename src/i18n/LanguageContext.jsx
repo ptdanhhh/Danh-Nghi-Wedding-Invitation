@@ -39,6 +39,23 @@ export function localize(value, lang) {
   return value;
 }
 
+/**
+ * Language for the visitor's country, or null if the country is unknown.
+ * The country comes from <html data-country="..">, set by the Cloudflare
+ * Worker (worker/index.js) from the visitor's IP.
+ */
+function geoLang() {
+  const country = document.documentElement.dataset.country;
+  if (!country) return null;
+  const { countries = {}, fallback = "en" } = weddingConfig.language?.geo ?? {};
+  const lang = countries[country] ?? fallback;
+  return LANGS.includes(lang) ? lang : null;
+}
+
+function browserLang() {
+  return (navigator.language || "").toLowerCase().startsWith("vi") ? "vi" : "en";
+}
+
 function initialLang() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -47,9 +64,9 @@ function initialLang() {
     /* storage unavailable */
   }
   const pref = weddingConfig.language?.default ?? "auto";
-  if (LANGS.includes(pref)) return pref;
-  const browser = (navigator.language || "").toLowerCase();
-  return browser.startsWith("vi") ? "vi" : "en";
+  if (LANGS.includes(pref)) return pref; // "vi" / "en": fixed
+  if (pref === "geo") return geoLang() ?? browserLang();
+  return browserLang(); // "auto"
 }
 
 const LanguageContext = createContext(null);

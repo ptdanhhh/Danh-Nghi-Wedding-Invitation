@@ -13,10 +13,19 @@
 
 export const weddingConfig = {
   /* ---------- Language ----------
-   * default: 'vi' | 'en' | 'auto' (auto = follow the guest's browser).
-   * A guest's own choice is remembered on their device. */
+   * How the site picks the language a guest sees first
+   * (once a guest uses the VI / EN button, their choice is remembered):
+   *   "vi" / "en" → always start in that language
+   *   "geo"       → by the guest's country (Cloudflare IP detection), using `geo` below;
+   *                 falls back to the browser language when the country is unknown (e.g. local dev)
+   *   "auto"      → by the guest's browser/phone language */
   language: {
-    default: "vi",
+    default: "geo",
+
+    geo: {
+      countries: { VN: "vi" }, // country code → language; add more if you like, e.g. US: "en"
+      fallback: "en", // any country not listed above
+    },
   },
 
   /* ---------- The couple ---------- */
