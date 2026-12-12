@@ -82,9 +82,18 @@ export const weddingConfig = {
     script: { en: "Our", vi: "Câu Chuyện" },
     title: { en: "Love Story", vi: "Tình yêu" },
     paragraphs: [
-      { en: "Param", vi: "Param" },
-      { en: "Param.", vi: "Param." },
-      { en: "Hehe.", vi: "Hehe." },
+      {
+        en: "Our journey began as high school classmates back in August 2014, crossing paths in the hallways of Diên Hồng High School in 2015. Life took us in different directions for a while, until a simple Instagram story reply from Danh in 2017 sparked a reconnection.",
+        vi: "Hành trình của chúng mình bắt đầu từ những năm tháng cấp 3 vào tháng 8 năm 2014, với lần đầu gặp mặt tại mái trường Diên Hồng năm 2015. Cuộc sống cuốn mỗi người đi một hướng, cho đến một ngày năm 2017, tin nhắn trả lời story Instagram đầy chủ động của Danh đã kết nối hai đứa lại với nhau.",
+      },
+      {
+        en: "From there, late-night conversations on Facebook Messenger bridged the miles between us, leading to July 1, 2019—the day we officially became a couple. Later that same year, Danh flew back to Vietnam for our very first meeting as partners, turning years of messages into reality.",
+        vi: "Những dòng tin nhắn trên Facebook Messenger dần thu hẹp mọi khoảng cách địa lý, để rồi ngày 01 tháng 07 năm 2019, chúng mình chính thức bước vào đời nhau. Cũng trong năm ấy, Danh lần đầu trở về Việt Nam kể từ khi yêu, biến những năm tháng chờ đợi qua màn hình thành cái nắm tay ngoài đời thực.",
+      },
+      {
+        en: "Over the years, love meant crossing oceans—eight trips back to Vietnam, each averaging a month together, including a special two-month stay after graduation in 2024. That milestone year also brought our proposal in early 2024 and our engagement ceremony mid-year. Every flight, every goodbye, and every reunion has led us to this moment, where distance finally gives way to forever.",
+        vi: "Suốt chặng đường yêu xa, tình yêu được đong đếm bằng 8 chuyến bay trở về Việt Nam—mỗi lần ở lại trung bình một tháng, và đặc biệt là hai tháng trọn vẹn sau khi tốt nghiệp vào năm 2024. Năm 2024 đầy dấu ấn ấy cũng chứng kiến lời cầu hôn ngọt ngào vào đầu năm và lễ đính hôn ấm cúng vào giữa năm. Từng chuyến đi, từng lần tiễn đưa và đoàn tụ đã đưa chúng mình đến ngày hôm nay, nơi khoảng cách khép lại để mở ra hành trình mãi mãi bên nhau.",
+      },
     ],
     signature: "Danh & Nghi",
   },
