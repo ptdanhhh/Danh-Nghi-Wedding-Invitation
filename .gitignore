@@ -10,5 +10,4 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
-google-apps-script/
-!.env.example
+google-apps-script
