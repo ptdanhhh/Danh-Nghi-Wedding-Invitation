@@ -76,13 +76,16 @@ export const weddingConfig = {
     },
   },
 
-  /* ---------- Countdown ---------- */
+  /* ---------- Countdown ----------
+   * `script` + `title` show while counting down to the date. Once it has
+   * passed, the timer counts up and `afterScript` + `afterTitle` show instead. */
   countdown: {
     script: { en: "Until we", vi: "Chờ ngày" },
     title: { en: "Say I do", vi: "Về chung nhà" },
-    afterMessage: {
-      en: "We are married. Thank you for celebrating with us.",
-      vi: "Chúng mình đã về chung một nhà. Cảm ơn bạn đã cùng chung vui.",
+    afterScript: { en: "We are married!", vi: "Chính thức về chung một nhà!" },
+    afterTitle: {
+      en: "Thank you for celebrating with us",
+      vi: "Chân thành cảm ơn mọi người",
     },
   },
 

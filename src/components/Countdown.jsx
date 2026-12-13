@@ -35,18 +35,19 @@ export default function Countdown() {
 
   return (
     <section id="countdown" className="bg-ivory px-6 py-24 sm:py-32">
-      <SectionTitle script={countdown.script} title={countdown.title} />
+      {t.done ? (
+        <SectionTitle script={countdown.afterScript} title={countdown.afterTitle} />
+      ) : (
+        <SectionTitle script={countdown.script} title={countdown.title} />
+      )}
       <Reveal delay={0.15} className="mx-auto max-w-2xl">
-        {t.done ? (
-          <p className="text-center text-2xl italic text-wine">{countdown.afterMessage}</p>
-        ) : (
-          <div className="flex divide-x divide-gold/40" role="timer" aria-live="off">
-            <Unit value={t.days} label={tr(t.days === 1 ? 'day' : 'days')} />
-            <Unit value={t.hours} label={tr('hours')} />
-            <Unit value={t.minutes} label={tr('minutes')} />
-            <Unit value={t.seconds} label={tr('seconds')} />
-          </div>
-        )}
+        {/* Counts down to the date, then keeps counting up the time since */}
+        <div className="flex divide-x divide-gold/40" role="timer" aria-live="off">
+          <Unit value={t.days} label={tr(t.days === 1 ? 'day' : 'days')} />
+          <Unit value={t.hours} label={tr('hours')} />
+          <Unit value={t.minutes} label={tr('minutes')} />
+          <Unit value={t.seconds} label={tr('seconds')} />
+        </div>
       </Reveal>
     </section>
   )
