@@ -99,7 +99,7 @@ export const weddingConfig = {
       {
         role: { en: "The Groom", vi: "Chú Rể" },
         name: "Phạm Trí Danh",
-        photo: "/gallery/groom.webp",
+        photo: "/gallery/groom-v2.webp",
         relation: { en: "Son of", vi: "Con trai của" },
         parents: [
           { en: "Mr. Phạm Công Tiến", vi: "Ông Phạm Công Tiến" },
