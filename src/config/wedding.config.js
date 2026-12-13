@@ -210,7 +210,10 @@ export const weddingConfig = {
         icon: "ringset",
         time: { en: "7:00 PM", vi: "7:00 tối" },
         title: { en: "Wedding Ceremony", vi: "Nghi Lễ" },
-        location: "",
+        location: {
+          en: "White Palace Hoang Van Thu",
+          vi: "White Palace Hoàng Văn Thụ",
+        },
         note: "",
       },
       {
@@ -220,7 +223,10 @@ export const weddingConfig = {
           en: "Dinner",
           vi: "Tiệc Tối",
         },
-        location: "",
+        location: {
+          en: "White Palace Hoang Van Thu",
+          vi: "White Palace Hoàng Văn Thụ",
+        },
         note: "",
       },
       {
@@ -230,7 +236,10 @@ export const weddingConfig = {
           en: "Gameshow",
           vi: "Chương Trình Tiệc",
         },
-        location: "",
+        location: {
+          en: "White Palace Hoang Van Thu",
+          vi: "White Palace Hoàng Văn Thụ",
+        },
         note: "",
       },
     ],
