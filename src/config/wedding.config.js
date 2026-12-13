@@ -86,6 +86,39 @@ export const weddingConfig = {
     },
   },
 
+  /* ---------- Bride & Groom ----------
+   * Photos: put portrait photos (about 3:4) in /public/gallery and set
+   * photo: "/gallery/groom.webp". Empty `photo` shows an elegant placeholder.
+   * `relation` + `parents` show under the name ("Son of" / "Con trai của",
+   * then one parent per line). Replace the "…" with the parents' names, e.g.
+   * { en: "Mr. Phạm Văn A", vi: "Ông Phạm Văn A" }. Empty `parents: []` hides it. */
+  brideGroom: {
+    script: { en: "Bride & Groom", vi: "Cô Dâu & Chú Rể" },
+    title: { en: "Lovebirds", vi: "Đôi Uyên Ương" },
+    people: [
+      {
+        role: { en: "The Groom", vi: "Chú Rể" },
+        name: "Phạm Trí Danh",
+        photo: "/gallery/groom.webp",
+        relation: { en: "Son of", vi: "Con trai của" },
+        parents: [
+          { en: "Mr. Phạm Công Tiến", vi: "Ông Phạm Công Tiến" },
+          { en: "Mrs. Trần Thụy Thục Uyên", vi: "Bà Trần Thụy Thục Uyên" },
+        ],
+      },
+      {
+        role: { en: "The Bride", vi: "Cô Dâu" },
+        name: "Đinh Thị Gia Nghi",
+        photo: "/gallery/bride.webp",
+        relation: { en: "Daughter of", vi: "Con gái của" },
+        parents: [
+          { en: "Mr. Đinh Chí Thông", vi: "Ông Đinh Chí Thông" },
+          { en: "Mrs. Trần Thị Thúy Ly", vi: "Bà Trần Thị Thúy Ly" },
+        ],
+      },
+    ],
+  },
+
   /* ---------- Our story ---------- */
   story: {
     script: { en: "Our", vi: "Câu Chuyện" },

@@ -52,7 +52,7 @@ export default function RSVPForm() {
   return (
     <section
       id="rsvp"
-      className="paper-noise relative overflow-hidden bg-wine-deep px-4 py-24 sm:py-32"
+      className="paper-noise relative overflow-hidden bg-wine px-4 py-24 sm:py-32"
     >
       <Reveal className="relative mx-auto max-w-xl">
         <div className="relative bg-ivory-deep px-6 py-14 text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] sm:px-14 sm:py-16">
