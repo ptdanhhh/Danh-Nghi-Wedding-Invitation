@@ -7,6 +7,7 @@ import { useBackgroundMusic } from "./hooks/useBackgroundMusic";
 import EnvelopeIntro from "./components/EnvelopeIntro";
 import Hero from "./components/Hero";
 import Countdown from "./components/Countdown";
+import BrideGroom from "./components/BrideGroom";
 import OurStory from "./components/OurStory";
 import EventDetails from "./components/EventDetails";
 import Venue from "./components/Venue";
@@ -67,6 +68,7 @@ export default function App() {
       <main aria-hidden={!opened}>
         <Hero ready={unsealed} />
         <Countdown />
+        <BrideGroom />
         <OurStory />
         <Gallery />
         <EventDetails />
