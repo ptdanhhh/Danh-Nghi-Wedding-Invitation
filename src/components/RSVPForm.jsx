@@ -8,6 +8,10 @@ import { CornerFlourishes, Divider } from "./ornaments/Ornaments";
 
 const EMPTY = { name: "", guests: "1", attending: "", message: "" };
 
+// Longest note the Google Sheet keeps: must match MESSAGE_MAX in
+// google-apps-script/rsvp.gs, which trims anything longer.
+const MESSAGE_MAX = 10000;
+
 export default function RSVPForm() {
   const config = useConfig();
   const t = useT();
@@ -174,7 +178,16 @@ export default function RSVPForm() {
                     value={form.message}
                     onChange={set("message")}
                     placeholder={t("notePlaceholder")}
+                    maxLength={MESSAGE_MAX}
+                    aria-describedby="rsvp-message-count"
                   />
+                  <p
+                    id="rsvp-message-count"
+                    className="mt-1 text-right text-sm tabular-nums text-ink/50"
+                  >
+                    {form.message.length.toLocaleString()} /{" "}
+                    {MESSAGE_MAX.toLocaleString()}
+                  </p>
                 </Field>
 
                 {status === "error" && (
