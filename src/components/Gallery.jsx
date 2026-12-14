@@ -173,12 +173,12 @@ export default function Gallery() {
                 e.stopPropagation();
                 step(-1);
               }}
-              className="lightbox-btn left-3 hidden sm:left-8 sm:flex"
+              className="lightbox-btn left-1 z-10 border-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] hover:bg-transparent hover:text-ivory sm:left-8"
               aria-label={t("previousPhoto")}
             >
               <svg
                 viewBox="0 0 24 24"
-                className="h-5 w-5"
+                className="h-8 w-8"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.6"
@@ -195,12 +195,12 @@ export default function Gallery() {
                 e.stopPropagation();
                 step(1);
               }}
-              className="lightbox-btn right-3 hidden sm:right-8 sm:flex"
+              className="lightbox-btn right-1 z-10 border-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] hover:bg-transparent hover:text-ivory sm:right-8"
               aria-label={t("nextPhoto")}
             >
               <svg
                 viewBox="0 0 24 24"
-                className="h-5 w-5"
+                className="h-8 w-8"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.6"
