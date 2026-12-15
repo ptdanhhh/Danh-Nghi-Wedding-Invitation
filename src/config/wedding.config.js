@@ -315,8 +315,8 @@ export const weddingConfig = {
         caption: { en: "Timeless", vi: "Timeless" },
       },
       {
-        src: "/gallery/2-v3.webp",
-        thumb: "/gallery/2-v3-thumb.webp",
+        src: "/gallery/2-v4.webp",
+        thumb: "/gallery/2-v4-thumb.webp",
         alt: {
           en: "Old fashioned",
           vi: "Old fashioned",
