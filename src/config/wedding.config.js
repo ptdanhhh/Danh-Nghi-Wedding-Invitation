@@ -306,8 +306,8 @@ export const weddingConfig = {
     title: { en: "Gallery", vi: "Ảnh cưới" },
     images: [
       {
-        src: "/gallery/1-v3.webp",
-        thumb: "/gallery/1-v3-thumb.webp",
+        src: "/gallery/1-v4.webp",
+        thumb: "/gallery/1-v4-thumb.webp",
         alt: {
           en: "Timeless",
           vi: "Timeless",
@@ -324,8 +324,8 @@ export const weddingConfig = {
         caption: { en: "Old fashioned", vi: "Old fashioned" },
       },
       {
-        src: "/gallery/3-v3.webp",
-        thumb: "/gallery/3-v3-thumb.webp",
+        src: "/gallery/3-v4.webp",
+        thumb: "/gallery/3-v4-thumb.webp",
         alt: {
           en: "Golden Hour",
           vi: "Golden Hour",
@@ -342,8 +342,8 @@ export const weddingConfig = {
       //   caption: { en: "20.12.2026", vi: "20.12.2026" },
       // },
       {
-        src: "/gallery/5-v3.webp",
-        thumb: "/gallery/5-v3-thumb.webp",
+        src: "/gallery/5-v4.webp",
+        thumb: "/gallery/5-v4-thumb.webp",
         alt: {
           en: "Stillness in the Grandeur",
           vi: "Stillness in the Grandeur",
@@ -354,8 +354,8 @@ export const weddingConfig = {
         },
       },
       {
-        src: "/gallery/6-v3.webp",
-        thumb: "/gallery/6-v3-thumb.webp",
+        src: "/gallery/6-v4.webp",
+        thumb: "/gallery/6-v4-thumb.webp",
         alt: {
           en: "Two Hearts, One Frame",
           vi: "Two Hearts, One Frame",
@@ -366,8 +366,8 @@ export const weddingConfig = {
         },
       },
       {
-        src: "/gallery/7-v3.webp",
-        thumb: "/gallery/7-v3-thumb.webp",
+        src: "/gallery/7-v4.webp",
+        thumb: "/gallery/7-v4-thumb.webp",
         alt: {
           en: "Chapter One",
           vi: "Chapter One",
