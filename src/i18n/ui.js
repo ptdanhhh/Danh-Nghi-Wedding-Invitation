@@ -85,8 +85,6 @@ export const ui = {
   copied: { en: "Copied", vi: "Đã sao chép" },
 
   /* Share */
-  shareScript: { en: "Share the", vi: "Chia sẻ" },
-  shareTitle: { en: "Invitation", vi: "Thiệp mời" },
   qrTitle: {
     en: "QR code for {one} and {two}'s invitation",
     vi: "Mã QR thiệp mời của {one} và {two}",

@@ -456,10 +456,20 @@ export const weddingConfig = {
   /* ---------- QR code ----------
    * Leave url empty to use the page's own address. */
   qr: {
-    url: "https://danh-nghi-wedding.danhpham.dev",
+    script: { en: "Join", vi: "Tham gia" },
+    title: {
+      en: "Photo Challenge",
+      vi: "Thử thách chụp ảnh",
+    },
+    url: "https://wedding-photo.danhpham.dev/",
     caption: {
-      en: "Scan to open this invitation on another phone or share it with your plus-one.",
-      vi: "Quét mã để mở thiệp mời trên điện thoại khác hoặc chia sẻ với người đi cùng bạn.",
+      en: "Scan to Join the Photo Challenge & Win!",
+      vi: "Quét mã tham gia Thử thách Chụp ảnh & Nhận quà!",
+    },
+    /* Label for the button that opens the link. Leave empty to hide it. */
+    button: {
+      en: "Join the Photo Challenge",
+      vi: "Tham gia Thử thách",
     },
   },
 
